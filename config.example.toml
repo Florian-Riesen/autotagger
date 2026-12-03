@@ -1,0 +1,56 @@
+# essentia-autotagger configuration.
+#
+# Copy to one of (the first one found is used):
+#   config.toml next to Autotagger.exe
+#   %LOCALAPPDATA%\essentia-autotagger\config.toml
+#   config.toml in the current folder
+# or pass --config FILE on the command line.
+#
+# Every key is optional; anything omitted falls back to the built-in default
+# shown below. CLI flags override the config file.
+
+[tagger]
+# --- what to analyse ---
+enable_genres = true
+enable_moods  = true
+
+# --- genre output ---
+top_n_genres    = 3      # how many top genre predictions to consider
+genre_threshold = 0.15   # 0..1 confidence floor (0.15 = 15%)
+leaf_only       = false  # false: write parent + leaf as separate values
+                         #        ("Rock---Alternative Rock" -> "Rock", "Alternative Rock")
+                         # true:  write only the leaf ("Alternative Rock")
+max_genres      = 5      # cap on genre values written (default 5; 0 = no cap)
+exclude_genres  = []     # drop these genre values (case-insensitive),
+                         # e.g. ["Non-Music", "Field Recording"]
+
+# --- mood output ---
+mood_threshold = 0.005   # moods score much lower than genres; 0.5% is a sane floor
+max_moods      = 3       # cap on mood values written (0 = no cap)
+exclude_moods  = []      # drop these mood values (case-insensitive)
+
+# --- analysis ---
+max_audio_duration = 300 # seconds of audio fed to the models (0 = whole track)
+
+# --- behaviour ---
+recursive          = true   # also tag files in subfolders of a given folder
+dry_run            = false  # analyse but never modify files
+overwrite_existing = false  # false: skip a field that already has a value
+join_values        = false  # true: one "; "-joined value per field, MP3s saved as ID3v2.3
+                            # false: separate values, MP3s saved as ID3v2.4
+join_separator     = "; "   # used when join_values = true
+workers            = 0      # 0 = auto (half the CPU cores); 1 = sequential
+
+# --- paths (optional) ---
+# model_dir    = "~/.local/share/essentia-autotagger/models"
+# library_path = "/srv/media/Music"
+# log_dir      = "~/.local/state/essentia-autotagger/logs"
+# report       = "essentia-autotagger-report.json"  # per-file predictions + confidences
+
+# --- genre normalization (optional) ---
+# Canonicalize/merge Discogs labels into your own vocabulary. Keys are matched
+# case-insensitively; merged variants collapse to one value. Must be the LAST
+# thing in this file (a sub-table ends the [tagger] table).
+# [tagger.genre_map]
+# "Hip Hop" = "Hip-Hop"
+# "Rnb/Swing" = "R&B"

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autotagger-wrapper"
+version = "0.1.0"
+description = "Portable Windows genre & mood auto-tagger (ONNX Runtime port of essentia-autotagger)"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+# Essentia/TensorFlow are replaced by onnxruntime (inference) and PyAV (decoding),
+# both of which ship Windows wheels.
+dependencies = [
+    "numpy>=1.26",
+    "mutagen>=1.46,<2",
+    "platformdirs>=3,<5",
+    "onnxruntime>=1.18",
+    "av>=12",
+    "samplerate>=0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1", "pyinstaller>=6", "pillow"]  # pillow: GUI screenshots during development
+
+[project.scripts]
+autotagger = "essentia_autotagger.cli:main"
+
+[project.gui-scripts]
+autotagger-gui = "essentia_autotagger.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+essentia_autotagger = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src", "tests"]
+extend-exclude = ["upstream", "ref"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "C4", "SIM"]

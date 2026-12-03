@@ -1,0 +1,21 @@
+# reference clone of upstream (read-only)
+upstream/
+# local test audio (copyrighted, never commit)
+testdata/tracks/
+# generated reference data (large)
+testdata/reference/
+# models are downloaded/converted, not committed
+models/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec.bak
+ref/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# copies of real albums for live write tests (copyrighted, never commit)
+testdata/albums/
+

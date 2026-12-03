@@ -10,4 +10,4 @@ __version__ = "0.1.0"
 # Where recipients of Autotagger.exe can get its complete source code (GPL
 # "Corresponding Source"). MUST be set before the exe is given to anyone else;
 # the build warns while it is empty. Shown under About and in SOURCE.txt.
-SOURCE_URL = ""
+SOURCE_URL = "https://github.com/Florian-Riesen/autotagger"
